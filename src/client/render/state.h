@@ -17,6 +17,7 @@ struct GameState
     void initAnims();
     void updateAnims();
     Texture2D frameFor(const CatState& state);
+    Vector2 positionFor(const CatState& state);
     void cleanAnims();
 };
 

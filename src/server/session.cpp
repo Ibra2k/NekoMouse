@@ -34,6 +34,8 @@ void Session::sendBodyToUser()
 {
 	auto self {shared_from_this()};
 
+	std::cout << "Sending From: " << self->socket().remote_endpoint() << '\n';
+
 	asio::async_write(
 		m_socket,
 		asio::buffer(m_bodyBuffer),

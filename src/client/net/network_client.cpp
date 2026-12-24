@@ -134,11 +134,10 @@ void NetworkClient::sendState(const CatState& state, const MetaData& metadata)
 	// CatPacket -> bytes
 	std::vector<std::uint8_t> packetBuffer { encodePacket(packetToSend, metadata) };
 
-	std::cout << "\nSending Packet: \n";
-
-	printHeader(metadata);
-	printHex("Packet Hex", packetBuffer);
-	printCatPacket(packetToSend);
+	// std::cout << "\nSending Packet: \n";
+	// printHeader(metadata);
+	// printHex("Packet Hex", packetBuffer);
+	// printCatPacket(packetToSend);
 
 	m_outgoingQueue.push_back(packetBuffer);
 
@@ -156,7 +155,6 @@ void NetworkClient::readHeader()
 {
 	asio::error_code ec;
 
-	
 	asio::async_read(
 		m_socket,
 		asio::buffer(m_headerBuffer),
@@ -189,11 +187,11 @@ void NetworkClient::readBody()
 			if(ec)
 			{
 				this->m_socket.cancel();
-				TraceLog(LOG_ERROR, "Header Read Failed\n");
+				TraceLog(LOG_ERROR, "Body Read Failed\n");
 			}
 			else 
 			{
-				TraceLog(LOG_INFO, "Header Read Success\n");
+				TraceLog(LOG_INFO, "Body Read Success\n");
 				onBody();
 			}
 		}
@@ -214,13 +212,18 @@ void NetworkClient::onBody()
 {
 	CatPacket packet { decodeBody(m_bodyBuffer) };
 
+	TraceLog(LOG_INFO, "Packet X = %d | Packet Y = %d", packet.x, packet.y);
+
 	CatState state = fromPacket(packet, m_screen);
+
+	TraceLog(LOG_INFO, "State X = %d | State Y = %d", state.x, state.y);
 
 	m_remoteCats.update(packet.id, state);
 
 	for(const auto& [id, state] : m_remoteCats.getCats())
 	{
-		TraceLog(LOG_INFO, "y recieved = %d | y recieved = %d", state.x, state.y);
+		TraceLog(LOG_INFO, "Cats = %d", m_remoteCats.getCats().size());
+		TraceLog(LOG_INFO, "x recieved = %d | y recieved = %d", state.x, state.y);
 	}
 
 	readHeader();

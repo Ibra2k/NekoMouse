@@ -245,8 +245,8 @@ CatState fromPacket(const CatPacket& packet, const ScreenDimensions& screen)
 {
 	CatState state {};
 
-	state.x = intPosToFloat(packet.x) * screen.width;
-	state.y = intPosToFloat(packet.y) * screen.height;
+	state.x = packet.x;
+	state.y = packet.y;
 	state.color = packet.color;
 	state.behavior = static_cast<Behavior>(packet.behavior);
 	state.direction = static_cast<Direction>(packet.direction);

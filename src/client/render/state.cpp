@@ -61,3 +61,8 @@ Texture2D GameState::frameFor(const CatState& state)
     }
 }
 
+Vector2 GameState::positionFor(const CatState& state)
+{
+    Vector2 pos = {static_cast<float>(state.x), static_cast<float>(state.y)};
+    return pos;
+}

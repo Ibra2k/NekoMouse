@@ -12,6 +12,7 @@ namespace
 void drawCat(const CatState &state, GameState &game, float scale)
 {
 	Texture2D frame = game.frameFor(state);
-	drawTexture(frame, {state.x, state.y}, GetColor(state.color), scale);
+	Vector2 position = game.positionFor(state);
+	drawTexture(frame, position, GetColor(state.color), scale);
 }
 

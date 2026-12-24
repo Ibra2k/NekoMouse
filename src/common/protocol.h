@@ -21,9 +21,8 @@ struct MetaData
 
 struct CatState
 {
-    float x {};
-	float y {};
-	
+    int x {};
+	int y {};
     std::uint32_t color {};
 	Direction direction {Direction::NORTH}; 
 	Behavior behavior {Behavior::WASHING};

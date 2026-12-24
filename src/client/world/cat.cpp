@@ -83,7 +83,6 @@ std::pair<float, float> Cat::getCenterPos(float frameWidth, float frameHeight)
     return {centerX, centerY};
 }
 
-// Perform linear interp
 std::pair<float, float> Cat::getNewPos(int x, int y)
 {
 
